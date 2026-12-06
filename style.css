@@ -114,6 +114,11 @@ nav{
     margin: 10px;
 }
 
+.hover {
+        background: #3C9;
+        font-weight: 700;
+    }
+
 main{
     margin-top: 20px;
 }

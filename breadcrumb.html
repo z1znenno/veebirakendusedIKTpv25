@@ -1,0 +1,74 @@
+<!DOCTYPE html><!--Deklareerime HTML5 keel-->
+<html lang="et">
+<head>
+    <!--veebilehe tehniline info-->
+    <meta charset="UTF-8">
+    <title>Oleg Veebirakenduste aluste tööd</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/ui/1.14.2/jquery-ui.min.js" integrity="sha256-mblSWfbYzaq/f+4akyMhE6XELCou4jbkgPv+JQPER2M=" crossorigin="anonymous"></script>
+    <!-- <script type="text/javascript">
+        $(function(){
+            $('ul').addClass('ul_kujundus');
+            $('ul li ul li').addClass('li_kujundus');
+        });
+    </script> -->
+    <script type="text/javascript">
+        $("document").ready(function(){
+            $("#alammenyy").hide();
+            $("#tood").hover(function(){
+                $(this).find("#alammenyy").stop(true, true).slideDown(200);
+            }, function(){
+                $(this).find("#alammenyy").stop(true, true).slideUp(200);
+            });
+        });
+        $(function(){
+            $('a').hover(function(event){
+            $(this).addClass('hover');
+            },
+            function(){
+            $(this).removeClass('hover');
+            });
+        });
+    </script>
+    <style type="text/css">
+    ul {
+        width: 200px;
+    }
+    ul li ul {
+        list-style-type:none;
+        width: 200px;
+    }
+    a {
+        display:block;
+        border-bottom: 1px solid #fff;
+        text-decoration: none;
+        background: #099;
+        color: #fff;
+        padding: 0.3em;
+    }
+    li {
+        display:inline;
+    }
+    .hover {
+        background: #3C9;
+        font-weight: 700;
+    }
+    </style>
+</head>
+<body>
+    <h2><em>Breadcrumb</em> menüü</h2>
+    <ul id="menyy"> 
+    <li id="tood"><a href="#">Tehtud tööd</a>
+            <ul id="alammenyy">
+                <li><a href="tood.html">Kõik tööd</a></li>
+                <li><a href="tood/vormid/jQueryKysimustik/progKysimustik.html">jQuery küsimustik</a></li>
+                <li><a href="tood/jQuery/index.html">jQuery</a></li>
+            </ul>
+        </li>
+    </ul>
+    <footer>
+        Berezevski leht &copy; 2026
+    </footer>
+</body>
+</html>
