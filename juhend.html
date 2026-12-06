@@ -6,6 +6,25 @@
     <link rel="stylesheet" href="juhendStyle.css">
     <link rel="stylesheet" href="style.css">
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/ui/1.14.2/jquery-ui.min.js" integrity="sha256-mblSWfbYzaq/f+4akyMhE6XELCou4jbkgPv+JQPER2M=" crossorigin="anonymous"></script>
+    <script type="text/javascript">
+        $("document").ready(function(){
+            $("#alammenyy").hide();
+            $("#tood").hover(function(){
+                $(this).find("#alammenyy").stop(true, true).slideDown(200);
+            }, function(){
+                $(this).find("#alammenyy").stop(true, true).slideUp(200);
+            });
+        });
+        $(function(){
+            $('a').hover(function(event){
+            $(this).addClass('hover');
+            },
+            function(){
+            $(this).removeClass('hover');
+            });
+        });
+    </script>
     <script>
         $(document).ready(function(){
             //nupu peida vajutamine
@@ -35,7 +54,7 @@
         Oleg Veebirakenduste aluste tööd
     </h1>
 </header>
-<nav>
+<nav id="nav">
     <ul>
         <li>
             <a href="index.html">Kodu</a>
@@ -46,8 +65,12 @@
         <li>
             <a href="lingid.html">Kasulikud lingid</a>
         </li>
-        <li>
-            <a href="tood.html">Tehtud tööd</a>
+        <li id="tood"><a href="tood.html">Tööd</a>
+            <ul id="alammenyy">
+                <li><a href="tood/vormid/jQueryKysimustik/progKysimustik.html">jQuery küsimustik</a></li>
+                <li><a href="tood/vormid/Kalkulaator.html">Kalkulaatorid</a></li>
+                <li><a href="tood/jQuery/index.html">jQuery</a></li>
+            </ul>
         </li>
         <li>
             <a href="meedia.html">Meedia</a>
