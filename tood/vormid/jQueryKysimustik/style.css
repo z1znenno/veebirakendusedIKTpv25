@@ -65,7 +65,7 @@ input[type=tel]{
     padding: 1%;
 }
 
-input[type=button], input[type=reset]{
+input[type=submit], input[type=reset]{
     width: 150px;
     height: 40px;
 
@@ -80,4 +80,10 @@ input[type=button], input[type=reset]{
     height: 150px;
     text-align: center;
     left: 10px;
+}
+
+.viga{
+    color: red;
+    font-size: 12px;
+    font-weight: bold;
 }

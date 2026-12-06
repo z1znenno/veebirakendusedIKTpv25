@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <title>Programmeerimise küsimustik</title>
   <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
   <script src="https://code.jquery.com/ui/1.14.2/jquery-ui.min.js" integrity="sha256-mblSWfbYzaq/f+4akyMhE6XELCou4jbkgPv+JQPER2M=" crossorigin="anonymous"></script>
 
@@ -55,15 +56,17 @@
         } else { $('#viga5').hide(); }
 
         // 6. Select
-        if($('#lemKeel').val() === ""){
+        if($('#lemKeel').val() === "vali"){
           $('#viga6').show();
           valid = false;
         } else { $('#viga6').hide(); }
 
-        // kui on vead, siis ei ole vaja vormi saada
+        event.preventDefault();
+
         if(!valid){
-          event.preventDefault();
+          $('#kokku').html("");
         } else {
+          saada();
           alert("Vorm on edukalt saadetud!");
         }
       });
@@ -100,7 +103,7 @@
       </td>
       <td>
         <div id="vastus1"></div>
-        <span id="viga1" class="viga"></span>
+        <span id="viga1" class="viga">Vali vähemalt üks programmeerimiskeel!</span>
       </td>
     </tr>
     <tr>
@@ -112,7 +115,7 @@
       </td>
       <td>
         <div id="vastus2"></div>
-        <span id="viga2" class="viga"></span>
+        <span id="viga2" class="viga">Palun kirjuta oma arvamus!</span>
       </td>
     </tr>
     <tr>
@@ -124,7 +127,7 @@
       </td>
       <td>
         <div id="vastus3"></div>
-        <span id="viga3" class="viga"></span>
+        <span id="viga3" class="viga">Tundide arv peab olema vahemikus 0–24!</span>
       </td>
     </tr>
     <tr>
@@ -138,7 +141,7 @@
       </td>
       <td>
         <div id="vastus4"></div>
-        <span id="viga4" class="viga"></span>
+        <span id="viga4" class="viga">Palun vali "Jah" või "Ei"!</span>
         <img id="jaheiPilt" src="../../pildid/vali.png" alt="vali">
       </td>
     </tr>
@@ -154,7 +157,7 @@
       </td>
       <td>
         <div id="vastus5"></div>
-        <span id="viga5" class="viga"></span>
+        <span id="viga5" class="viga">Kirjuta vähemalt üks tööriist (ainult tähed)!</span>
       </td>
     </tr>
     <tr>
@@ -174,12 +177,12 @@
       </td>
       <td>
         <div id="vastus6"></div>
-        <span id="viga6" class="viga"></span>
+        <span id="viga6" class="viga">Palun vali lemmik programmeerimiskeel!</span>
       </td>
     </tr>
     <tr>
       <td>
-        <input type="submit" onclick="saada()" value="Näita/Loe Andmed">
+        <input type="submit" value="Näita/Loe Andmed">
       </td>
       <td colspan="2">
         <input type="reset" value="Puhasta" id="puhasta" onclick="puhasta()">

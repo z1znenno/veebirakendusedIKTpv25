@@ -25,8 +25,10 @@ function checkboxValik(){
     if (php.checked){
         valik += php.value;
     }
+
+    // kui midagi pole valitud, siis viga näitab jQuery
     if (!js.checked && !cs.checked && !java.checked && !cpp.checked && !php.checked){
-        valik = "Mitte midagi valitud";
+        valik = "";
     }
 
     vastus1.innerHTML = valik;
@@ -40,11 +42,11 @@ function ArvamuseLugemineKastist() {
     let vastus2 = document.getElementById("vastus2");
     let arvamus = document.getElementById("arvamus");
 
-    if (arvamus.value == null || arvamus.value === "") {
-        vastus2.innerHTML = "Arvamuse ei ole";
+    if (arvamus.value.trim() !== "") {
+        vastus2.innerHTML = "Sinu arvamus: " + arvamus.value;
     }
     else{
-        vastus2.innerHTML = "Sinu arvamus: " + arvamus.value;
+        vastus2.innerHTML = "";
     }
 
     return arvamus.value;
@@ -83,9 +85,6 @@ function radioValik2(){
         jaheiPilt.src = "../../pildid/kurb.png";
 
     }
-    else {
-        valik2 = "Palun tee oma valik"
-    }
 
 
     return valik2;
@@ -97,11 +96,11 @@ function ide() {
     let vastus5 = document.getElementById("vastus5");
     let ide = document.getElementById("IDE");
 
-    if (ide.value == null || ide.value === "") {
-        vastus5.innerHTML = "Kas ei tea tööristad?";
+    if (ide.value.trim() !== "") {
+        vastus5.innerHTML = "Sinu nimetatud tööriistad: " + ide.value;
     }
     else{
-        vastus5.innerHTML = "Sinu nimetatud tööriistad: " + ide.value;
+        vastus5.innerHTML = "";
     }
 
     return ide.value;
@@ -115,15 +114,11 @@ function selectValik() {
 
     if (lemKeel.selectedIndex !== 0){
         vastus6.innerHTML = "Sinu valik: " + lemKeel.value;
-    }
-    else{
-        vastus6.innerHTML = "Palun tee oma valik";
-    }
-    if (lemKeel.selectedIndex !== 0){
         return lemKeel.value;
     }
-    else {
-        return "Lemmik keel pole valitud"
+    else{
+        vastus6.innerHTML = "";
+        return "";
     }
 }
 
@@ -156,7 +151,7 @@ function saada(){
     if (radioValik == "Jah"){
         valik = "Programmeerimine meeldib!";
     }
-    else{
+    else if (radioValik == "Ei"){
         valik = "Programmeerimine ei meeldi.";
     }
 
